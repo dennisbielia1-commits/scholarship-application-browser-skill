@@ -61,7 +61,7 @@ Databases are often stale, so open the sponsor's own page to confirm the deadlin
 
 **Drop likely scams:** application or "processing" fees, guaranteed winnings, bank or card details to apply, awards for contests never entered, or no identifiable sponsor. Flag "no-essay" sweepstakes as low odds and mostly marketing; include them only if the user wants them.
 
-**Rank** what goes on the shortlist by fit, then award relative to effort, estimated competition and deadline. Do not state odds as numbers unless the sponsor publishes them. Show a shortlist of about 10 at a time: name, amount, deadline, why it fits, work needed (including any letters or transcript), link. Get a go-ahead on the list, unless the user already said to proceed without one. Add each to the tracker.
+**Rank** by fit, then award relative to effort, estimated competition and deadline. Do not state odds as numbers unless the sponsor publishes them. Show a shortlist of about 10: name, amount, deadline, why it fits, work needed, link. Get a go-ahead on the list, unless the user already said to proceed without one. Add each to the tracker.
 
 Also check whether they have filed the FAFSA (US) or local equivalent. It unlocks aid that many scholarships require, but they file it themselves.
 
@@ -73,7 +73,7 @@ These depend on other people, and schools may be closed over a break, so start t
 - When the school office closes and reopens, and whether transcripts can be ordered online in the meantime
 - Whether they already have a transcript, and whether it is official or unofficial
 
-As each scholarship is checked, record in `plan.md` how many letters it needs, from whom (teacher, counselor, employer), how they are sent, whether the transcript must be official, any school or counselor form, and the date each is due. Then:
+As each scholarship is checked, record in `plan.md` how many letters it needs, from whom (teacher, counselor, employer), how they are sent, whether the transcript must be official, any school or counselor form, and the date each is due. Mention these needs in the shortlist. If the tracker has a `recommendations` column, keep it in step. Then:
 
 1. Give the user one list of everything to request, earliest due date first. Combine it so each recommender gets one message covering all their scholarships and dates, not one message per application.
 2. Draft those messages for the user to approve and send. Get the recommender's agreement before entering their name in a form, because many portals email them immediately.
@@ -87,7 +87,7 @@ Keep working on applications that need neither while requests are pending.
 When the user has a target, such as 50 over a break, save the number and end date in `plan.md`. Do not research the whole target before applying: prepare one batch while finding the next.
 
 1. **Set the pace.** Divide the applications left by the days left, and tell the user what that means per day, including their own time for approvals and sign-ups. Revisit it after each batch.
-2. **Fill a batch of about 10** from scholarships that passed the checks above. Order by:
+2. **Fill a batch of about 10** from scholarships that passed the checks above. The ranking above decides what goes on the shortlist; within a batch, fill applications in this order:
    1. Deadline: soonest first, using the letter or transcript due date if that is earlier.
    2. Fit: among similar deadlines, those where the user meets every requirement and matches the sponsor's purpose best.
    3. Effort: among similar fits, the quickest first, such as those with no new essay or letter.
@@ -106,7 +106,7 @@ Read `references/essays.md` before drafting. In short: check the sponsor's AI po
 
 ## 6. Fill applications
 
-For each one, in batch order (nearest deadline first if there are no batches):
+For each one, nearest deadline first:
 
 1. Read the whole form and its rules, including later pages where possible, before typing. Match each field to the profile and gather missing answers.
 2. Fill page by page, saving drafts where offered. Check dropdowns, dates and autofilled values after each page, since forms often change them silently.
