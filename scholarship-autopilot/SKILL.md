@@ -19,7 +19,7 @@ If no browser tool is available, say so and explain that they need the Claude in
 
 - `profile.md`: facts, stories and permissions
 - `tracker.csv`: one row per scholarship
-- `essays/`: approved essays, named by scholarship
+- `essays/`: approved essays, named by scholarship, and `index.md`, which groups similar prompts
 - `plan.md`: the target number and date, the batches, and the letter and transcript requests
 
 Look for an existing kit before asking the user anything.
@@ -73,7 +73,7 @@ These depend on other people, and schools may be closed over a break, so start t
 - When the school office closes and reopens, and whether transcripts can be ordered online in the meantime
 - Whether they already have a transcript, and whether it is official or unofficial
 
-As each scholarship is checked, record in `plan.md` how many letters it needs, from whom (teacher, counselor, employer), how they are sent, whether the transcript must be official, any school or counselor form, and the date each is due. Mention these needs in the shortlist. If the tracker has a `recommendations` column, keep it in step. Then:
+As each scholarship is checked, record in `plan.md` how many letters it needs, from whom (teacher, counselor, employer), how they are sent, whether the transcript must be official, any school or counselor form, and the date each is due. Mention these needs in the shortlist. Keep the tracker's `recommendations` and `required_documents` columns in step. Then:
 
 1. Give the user one list of everything to request, earliest due date first. Combine it so each recommender gets one message covering all their scholarships and dates, not one message per application.
 2. Draft those messages for the user to approve and send. Get the recommender's agreement before entering their name in a form, because many portals email them immediately.
@@ -91,12 +91,12 @@ When the user has a target, such as 50 over a break, save the number and end dat
    1. Deadline: soonest first, using the letter or transcript due date if that is earlier.
    2. Fit: among similar deadlines, those where the user meets every requirement and matches the sponsor's purpose best.
    3. Effort: among similar fits, the quickest first, such as those with no new essay or letter.
-3. **Do not let effort hide a deadline.** Start a longer application early enough to finish, even if its deadline falls in a later batch. Hold anything waiting on a letter or transcript in the batch where it can be completed.
+3. **Do not let effort hide a deadline.** Start a longer application early enough to finish, even if its deadline falls in a later batch. Mark anything waiting on a letter or transcript `Awaiting documents` and hold it in the batch where it can be completed.
 4. **Recheck** that each deadline and cycle is still open when the batch starts.
 5. **Ask once per batch.** Collect missing answers, essays to approve and hand-offs in one list. In review-first mode, get a yes before submitting. That yes covers only the applications shown, not later batches.
 6. **Replace** skipped or closed scholarships from the next search, and start the next batch while the user reviews this one.
 
-Open each session report with progress: `[submitted] of [target], [days] days left`. Count only confirmed submissions.
+Open each session report with progress: `[submitted] of [target], [days] days left`. Count only `Submitted` and `Receipt confirmed` rows, plus any that have since become `Awarded` or `Rejected`. Never count `Unconfirmed`.
 
 The target never loosens a rule. Do not reach it with poor fits, sweepstakes the user did not ask for, guessed answers or unapproved essays. If there are not enough good matches in time, say so and let the user choose a lower number or a later date.
 
@@ -106,7 +106,7 @@ Read `references/essays.md` before drafting. In short: check the sponsor's AI po
 
 ## 6. Fill applications
 
-Start with any `Unconfirmed` rows and settle them as described in "Check an unconfirmed application" below. Never fill or submit a new application for a row marked `Submitted`, `Receipt confirmed`, `Awarded` or `Rejected`; only follow up its `outstanding_requirements`. Leave `Skipped` and `Ineligible` rows alone too. Settle `Eligibility uncertain` before filling. Then for each remaining open one, nearest deadline first:
+Start with any `Unconfirmed` rows and settle them as described in "Check an unconfirmed application" below. Never fill or submit a new application for a row marked `Submitted`, `Receipt confirmed`, `Awarded` or `Rejected`; only follow up its `outstanding_requirements`. Leave `Skipped` and `Ineligible` rows alone too. Settle `Eligibility uncertain` before filling. Then for each remaining open one, in batch order (section 4), or nearest deadline first if there are no batches:
 
 1. Read the whole form and its rules, including later pages where possible, before typing. Match each field to the profile and gather missing answers.
 2. Fill page by page, saving drafts where offered. Check dropdowns, dates and autofilled values after each page, since forms often change them silently.
