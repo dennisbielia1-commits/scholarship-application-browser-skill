@@ -1,7 +1,7 @@
 # Essays
 
 ## Check the AI policy first
-Look in the rules, FAQ and certification text.
+Look in the rules, FAQ and certification text, and record the result in the tracker's `ai_policy` column.
 
 - **AI prohibited, or the entry must be solely the applicant's own writing:** do not draft or rewrite it. Interview the user, help them choose a story, and ask questions about their draft, within what the rules allow. If the rules ban all AI help, leave the essay to them.
 - **AI allowed with disclosure:** help, and disclose as asked.
