@@ -1,0 +1,1 @@
+# scholarship-application-browser-skill
