@@ -1,6 +1,6 @@
 ---
 name: scholarship-autopilot
-description: Finds scholarships the user qualifies for and completes the applications in their own browser - searching, checking eligibility, filling forms, drafting essays from their real experiences, uploading documents, submitting with their permission, and tracking deadlines and results. Use whenever the user mentions scholarships, grants for school, bursaries, tuition money, "find me money for college", "apply to scholarships for me", a scholarship link or essay prompt, or asks what is due or what happened with past applications, even if they do not name this skill.
+description: Finds scholarships the user qualifies for and completes the applications in their own browser - searching, checking eligibility, filling forms, drafting essays from their real experiences, uploading documents, submitting with their permission, and tracking deadlines and results. Use whenever the user mentions scholarships, grants for school, bursaries, tuition money, "find me money for college", "apply to scholarships for me", a scholarship link or essay prompt, sets a goal such as "apply to 50 scholarships over break", or asks what is due or what happened with past applications, even if they do not name this skill.
 ---
 
 # Scholarship Autopilot
@@ -19,13 +19,16 @@ If no browser tool is available, say so and explain that they need the Claude in
 
 - `profile.md`: facts, stories and permissions
 - `tracker.csv`: one row per scholarship
-- `essays/`: approved essays, named by scholarship
+- `essays/`: approved essays, named by scholarship, and `index.md`, which groups similar prompts
+- `plan.md`: the target number and date, the batches, and the letter and transcript requests
 
 Look for an existing kit before asking the user anything.
 
 ## 2. Build the profile (first run)
 
 Read `references/profile-template.md`. Ask first for a resume, transcript or old application and extract what you can, then ask only for the gaps, a few at a time. Start searching once the "Needed to search" section is filled; collect the rest as applications call for it.
+
+In the same first conversation, raise recommendation letters and transcripts (see "Ask for letters and transcripts first" in section 4), because schools may be closed.
 
 Record only what the user said or their documents show. Leave unknowns blank: a guess in the profile gets copied into every application.
 
@@ -62,13 +65,48 @@ Databases are often stale, so open the sponsor's own page to confirm the deadlin
 
 Also check whether they have filed the FAFSA (US) or local equivalent. It unlocks aid that many scholarships require, but they file it themselves.
 
+### Ask for letters and transcripts first
+
+These depend on other people, and schools may be closed over a break, so start them before essays or forms. At the start of the first session, even while the profile is incomplete, ask the user:
+
+- Who could recommend them, who has already agreed, and how to reach each person while school is closed
+- When the school office closes and reopens, and whether transcripts can be ordered online in the meantime
+- Whether they already have a transcript, and whether it is official or unofficial
+
+As each scholarship is checked, record in `plan.md` how many letters it needs, from whom (teacher, counselor, employer), how they are sent, whether the transcript must be official, any school or counselor form, and the date each is due. Mention these needs in the shortlist. Keep the tracker's `recommendations` and `required_documents` columns in step. Then:
+
+1. Give the user one list of everything to request, earliest due date first. Combine it so each recommender gets one message covering all their scholarships and dates, not one message per application.
+2. Draft those messages for the user to approve and send. Get the recommender's agreement before entering their name in a form, because many portals email them immediately.
+3. Track each request as `to ask`, `asked`, `agreed` or `received`, with the date. Suggest a polite follow-up in good time before the due date.
+4. If an item cannot arrive in time, tell the user early. Suggest another suitable recommender, or asking the sponsor whether it may arrive late. Otherwise skip the scholarship and record why. Never send an unofficial transcript where an official one is required.
+
+Keep working on applications that need neither while requests are pending.
+
+### Work in batches towards a target
+
+When the user has a target, such as 50 over a break, save the number and end date in `plan.md`. Do not research the whole target before applying: prepare one batch while finding the next.
+
+1. **Set the pace.** Divide the applications left by the days left, and tell the user what that means per day, including their own time for approvals and sign-ups. Revisit it after each batch.
+2. **Fill a batch of about 10** from scholarships that passed the checks above. The ranking above decides what goes on the shortlist; within a batch, fill applications in this order:
+   1. Deadline: soonest first, using the letter or transcript due date if that is earlier.
+   2. Fit: among similar deadlines, those where the user meets every requirement and matches the sponsor's purpose best.
+   3. Effort: among similar fits, the quickest first, such as those with no new essay or letter.
+3. **Do not let effort hide a deadline.** Start a longer application early enough to finish, even if its deadline falls in a later batch. Mark anything waiting on a letter or transcript `Awaiting documents` and hold it in the batch where it can be completed.
+4. **Recheck** that each deadline and cycle is still open when the batch starts.
+5. **Ask once per batch.** Collect missing answers, essays to approve and hand-offs in one list. In review-first mode, get a yes before submitting. That yes covers only the applications shown, not later batches.
+6. **Replace** skipped or closed scholarships from the next search, and start the next batch while the user reviews this one.
+
+Open each session report with progress: `[submitted] of [target], [days] days left`. Count only `Submitted` and `Receipt confirmed` rows, plus any that have since become `Awarded` or `Rejected`. Never count `Unconfirmed`.
+
+The target never loosens a rule. Do not reach it with poor fits, sweepstakes the user did not ask for, guessed answers or unapproved essays. If there are not enough good matches in time, say so and let the user choose a lower number or a later date.
+
 ## 5. Write essays
 
 Read `references/essays.md` before drafting. In short: check the sponsor's AI policy first, use only the user's real experiences, keep their voice, and get their approval.
 
 ## 6. Fill applications
 
-Start with any `Unconfirmed` rows and settle them as described in "Check an unconfirmed application" below. Never fill or submit a new application for a row marked `Submitted`, `Receipt confirmed`, `Awarded` or `Rejected`; only follow up its `outstanding_requirements`. Leave `Skipped` and `Ineligible` rows alone too. Settle `Eligibility uncertain` before filling. Then for each remaining open one, nearest deadline first:
+Start with any `Unconfirmed` rows and settle them as described in "Check an unconfirmed application" below. Never fill or submit a new application for a row marked `Submitted`, `Receipt confirmed`, `Awarded` or `Rejected`; only follow up its `outstanding_requirements`. Leave `Skipped` and `Ineligible` rows alone too. Settle `Eligibility uncertain` before filling. Then for each remaining open one, in batch order (section 4), or nearest deadline first if there are no batches:
 
 1. Read the whole form and its rules, including later pages where possible, before typing. Match each field to the profile and gather missing answers.
 2. Fill page by page, saving drafts where offered. Check dropdowns, dates and autofilled values after each page, since forms often change them silently.
